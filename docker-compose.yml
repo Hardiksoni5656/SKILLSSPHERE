@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+
+  frontend:
+
+    build:
+      context: ./frontend-web
+
+    ports:
+      - "3000:3000"
+
+    command: npm run dev
+
+    volumes:
+      - ./frontend-web:/app
+      - /app/node_modules
+
+    depends_on:
+      - backend
+
+  backend:
+
+    build:
+      context: ./backend
+
+    ports:
+      - "8000:8000"
+
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+    volumes:
+      - ./backend:/app
+
+  ai-service:
+
+    build:
+      context: ./ai-services
+
+    ports:
+      - "9000:9000"
+
+    command: uvicorn app.main:app --host 0.0.0.0 --port 9000 --reload
+
+    volumes:
+      - ./ai-services:/app
